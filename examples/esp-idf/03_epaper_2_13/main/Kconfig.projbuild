@@ -1,0 +1,22 @@
+menu "03 e-Paper display"
+
+choice EPAPER_DEMO_MODE
+    prompt "Display mode"
+    default EPAPER_DEMO_FUNCTIONAL
+    help
+        Functional displays status and periodically updates the counter.
+        Clear screen refreshes to white once, then puts the panel to sleep.
+
+    config EPAPER_DEMO_FUNCTIONAL
+        bool "Functional (customer default)"
+
+    config EPAPER_DEMO_CLEAR
+        bool "Clear screen (full white, then sleep)"
+        help
+            Clear the entire display to white with one full refresh on
+            each boot, then put the panel to sleep and keep the blank
+            screen. No text or periodic refresh is shown. Select
+            Functional again and rebuild for normal customer firmware.
+endchoice
+
+endmenu
