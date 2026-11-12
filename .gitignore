@@ -28,3 +28,9 @@ lorawan_secrets.h
 __pycache__/
 *.py[cod]
 /tmp/
+
+# Local IDE state and firmware packaging output
+.idea/
+release-artifacts/
+release-downloads/
+release-dist/
