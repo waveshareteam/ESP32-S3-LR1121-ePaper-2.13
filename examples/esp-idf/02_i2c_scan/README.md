@@ -12,13 +12,13 @@ ESP32-S3-LR1121-ePaper-2.13 and a USB data cable.
 
 ## How to run
 
-Load an ESP-IDF environment, then complete the [board preparation](../README.md#board-manager-integration). Run from this example directory (Ubuntu Bash):
+Complete the [ESP-IDF environment and board setup](../README.md#board-preparation), then run from this example directory:
 
 ```bash
 idf.py bmgr -b esp32_s3_lr1121_epaper_2_13
 idf.py build
 idf.py flash monitor
-``` See [detailed instructions](USAGE.md) for example-specific settings.
+```
 
 ## Expected result
 
@@ -26,4 +26,4 @@ The serial log reports PCF85063A at 0x51 and AXP2602 at 0x62.
 
 ## FAQ
 
-Check the battery-gauge supply and I2C wiring if a device is missing.
+The expected onboard addresses are 0x51 and 0x62; check peripheral power if either device is missing.

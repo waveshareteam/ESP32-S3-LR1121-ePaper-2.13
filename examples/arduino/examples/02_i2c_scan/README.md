@@ -12,7 +12,7 @@ ESP32-S3-LR1121-ePaper-2.13 and a USB data cable.
 
 ## How to run
 
-Follow the [Arduino setup](../README.md), open `02_i2c_scan.ino` and upload it. Open Serial Monitor at 115200 baud.
+Follow the [Arduino setup](../../README.md), open `02_i2c_scan.ino`, verify and upload; set Serial Monitor to 115200 baud.
 
 ## Expected result
 
@@ -20,4 +20,4 @@ The serial log reports PCF85063A at 0x51 and AXP2602 at 0x62.
 
 ## FAQ
 
-Check the battery-gauge supply and I2C wiring if a device is missing.
+The expected onboard addresses are 0x51 and 0x62; check peripheral power if either device is missing.

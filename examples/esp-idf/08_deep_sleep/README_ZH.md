@@ -12,7 +12,7 @@ ESP32-S3-LR1121-ePaper-2.13 开发板和 USB 数据线。 电池测试需连接�
 
 ## 怎么运行
 
-加载 ESP-IDF 环境，按[板型准备说明](../README_ZH.md#board-manager)补入板型。在本示例目录执行（Ubuntu Bash）：
+先完成[ESP-IDF 环境与板型准备](../README_ZH.md#板型准备)，在本示例目录运行：
 
 ```bash
 idf.py bmgr -b esp32_s3_lr1121_epaper_2_13
@@ -26,4 +26,4 @@ idf.py flash monitor
 
 ## 常见问题
 
-若屏幕无显示，检查 GPIO38 外设电源和 2.13 寸面板配置。
+默认 600 秒定时唤醒，或由 BOOT 低电平唤醒；入睡前松开 BOOT，休眠准备失败时查看串口日志。

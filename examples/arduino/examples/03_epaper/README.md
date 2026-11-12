@@ -12,7 +12,7 @@ ESP32-S3-LR1121-ePaper-2.13 and a USB data cable.
 
 ## How to run
 
-Follow the [Arduino setup](../README.md), open `03_epaper.ino` and upload it. Open Serial Monitor at 115200 baud.
+Follow the [Arduino setup](../../README.md), open `03_epaper.ino`, verify and upload; set Serial Monitor to 115200 baud.
 
 ## Expected result
 
@@ -20,4 +20,4 @@ The first frame uses a full refresh; status counters then update with fast refre
 
 ## FAQ
 
-If the display remains blank, check GPIO38 peripheral power and the 2.13-inch panel selection.
+E-paper updates take time; full refreshes visibly flash the panel and are interleaved with fast updates to limit ghosting.

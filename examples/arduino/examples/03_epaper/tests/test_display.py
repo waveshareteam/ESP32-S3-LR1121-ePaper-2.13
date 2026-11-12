@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 
-LIBRARY = Path(__file__).resolve().parents[2] / "libraries/Waveshare_LR1121_EPaper/src"
+LIBRARY = Path(__file__).resolve().parents[3] / "libraries/board_config/src"
 
 
 class DisplayTest(unittest.TestCase):

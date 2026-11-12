@@ -12,7 +12,9 @@ ESP32-S3-LR1121-ePaper-2.13 and a USB data cable. Use a LoRaWAN gateway and netw
 
 ## How to run
 
-Follow the [Arduino setup](../README.md), open `10_lr1121_lorawan.ino` and upload it. Open Serial Monitor at 115200 baud. Fill the example configuration/credentials header before uploading.
+Fill `lorawan_credentials.h` and match the sketch radio settings to your network before uploading.
+
+Follow the [Arduino setup](../../README.md), open `10_lr1121_lorawan.ino`, verify and upload; set Serial Monitor to 115200 baud.
 
 ## Expected result
 
@@ -20,4 +22,4 @@ After valid credentials are configured, the log reports join and uplink results.
 
 ## FAQ
 
-Match the gateway region, device activation method and keys; reset server counters when replacing an ABP session.
+The configured region and keys must match the gateway and server; placeholder credentials keep the application in its configuration state.

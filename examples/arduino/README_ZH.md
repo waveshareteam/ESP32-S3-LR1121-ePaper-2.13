@@ -19,24 +19,25 @@ https://espressif.github.io/arduino-esp32/package_esp32_index.json
 | USB Mode | Hardware CDC and JTAG |
 | Flash Size | 16MB (128Mb) |
 | PSRAM | OPI PSRAM |
+| Partition Scheme | 16M Flash (3MB APP/9.9MB FATFS) |
 
 ## 示例
 
 | 示例 | 功能 |
 | --- | --- |
-| [01_ws2812_led](01_ws2812_led/README_ZH.md) | WS2812 彩灯 |
-| [02_i2c_scan](02_i2c_scan/README_ZH.md) | I²C 扫描 |
-| [03_epaper](03_epaper/README_ZH.md) | 电子纸显示 |
-| [04_bat_axp2602](04_bat_axp2602/README_ZH.md) | AXP2602 电量计 |
-| [05_rtc_pcf85063](05_rtc_pcf85063/README_ZH.md) | PCF85063A 时钟 |
-| [06_lr1121_pingpong](06_lr1121_pingpong/README_ZH.md) | LR1121 点对点通信 |
-| [07_sd_card](07_sd_card/README_ZH.md) | microSD 存储卡 |
-| [08_deep_sleep](08_deep_sleep/README_ZH.md) | 深度睡眠 |
-| [09_comprehensive_demo](09_comprehensive_demo/README_ZH.md) | 综合示例 |
-| [10_lr1121_lorawan](10_lr1121_lorawan/README_ZH.md) | LoRaWAN OTAA |
-| [11_LoRaWAN_ABP](11_LoRaWAN_ABP/README_ZH.md) | LoRaWAN ABP |
-| [12_LoRaWAN_Class_C](12_LoRaWAN_Class_C/README_ZH.md) | LoRaWAN Class C |
-| [13_LoRaWAN_Multicast](13_LoRaWAN_Multicast/README_ZH.md) | LoRaWAN 组播 |
+| [01_ws2812_led](examples/01_ws2812_led/README_ZH.md) | WS2812 彩灯 |
+| [02_i2c_scan](examples/02_i2c_scan/README_ZH.md) | I²C 扫描 |
+| [03_epaper](examples/03_epaper/README_ZH.md) | 电子纸显示 |
+| [04_bat_axp2602](examples/04_bat_axp2602/README_ZH.md) | AXP2602 电量计 |
+| [05_rtc_pcf85063](examples/05_rtc_pcf85063/README_ZH.md) | PCF85063A 时钟 |
+| [06_lr1121_pingpong](examples/06_lr1121_pingpong/README_ZH.md) | LR1121 点对点通信 |
+| [07_sd_card](examples/07_sd_card/README_ZH.md) | microSD 存储卡 |
+| [08_deep_sleep](examples/08_deep_sleep/README_ZH.md) | 深度睡眠 |
+| [09_comprehensive_demo](examples/09_comprehensive_demo/README_ZH.md) | 综合示例 |
+| [10_lr1121_lorawan](examples/10_lr1121_lorawan/README_ZH.md) | LoRaWAN OTAA |
+| [11_LoRaWAN_ABP](examples/11_LoRaWAN_ABP/README_ZH.md) | LoRaWAN ABP |
+| [12_LoRaWAN_Class_C](examples/12_LoRaWAN_Class_C/README_ZH.md) | LoRaWAN Class C |
+| [13_LoRaWAN_Multicast](examples/13_LoRaWAN_Multicast/README_ZH.md) | LoRaWAN 组播 |
 
 ## 运行
 

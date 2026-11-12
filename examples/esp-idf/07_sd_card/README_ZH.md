@@ -4,7 +4,7 @@
 
 ## 功能
 
-通过 1-bit SDMMC 挂载 FAT32 microSD 卡，验证文件读写。
+通过 1-bit SDMMC 挂载 FAT32 microSD 卡，验证文件读写。 测试文件为 `/ws_sd/test.txt`，读写校验后清理。
 
 ## 硬件需求
 
@@ -12,13 +12,13 @@ ESP32-S3-LR1121-ePaper-2.13 开发板和 USB 数据线。 插入 FAT32 microSD �
 
 ## 怎么运行
 
-加载 ESP-IDF 环境，按[板型准备说明](../README_ZH.md#board-manager)补入板型。在本示例目录执行（Ubuntu Bash）：
+先完成[ESP-IDF 环境与板型准备](../README_ZH.md#板型准备)，在本示例目录运行：
 
 ```bash
 idf.py bmgr -b esp32_s3_lr1121_epaper_2_13
 idf.py build
 idf.py flash monitor
-``` 示例专用配置见[详细说明](USAGE.md)。
+```
 
 ## 预期现象
 
@@ -26,4 +26,4 @@ idf.py flash monitor
 
 ## 常见问题
 
-使用 FAT32 格式，读写过程中不要拔出存储卡。
+程序不会格式化存储卡，也不会覆盖已有测试文件；复位或掉电可能留下测试文件。

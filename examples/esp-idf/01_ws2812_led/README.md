@@ -12,13 +12,13 @@ ESP32-S3-LR1121-ePaper-2.13 and a USB data cable.
 
 ## How to run
 
-Load an ESP-IDF environment, then complete the [board preparation](../README.md#board-manager-integration). Run from this example directory (Ubuntu Bash):
+Complete the [ESP-IDF environment and board setup](../README.md#board-preparation), then run from this example directory:
 
 ```bash
 idf.py bmgr -b esp32_s3_lr1121_epaper_2_13
 idf.py build
 idf.py flash monitor
-``` See [detailed instructions](USAGE.md) for example-specific settings.
+```
 
 ## Expected result
 
@@ -26,4 +26,4 @@ The onboard LED changes color and brightness.
 
 ## FAQ
 
-The RGB LED supply must be enabled through GPIO38.
+The onboard RGB LED shares the switched peripheral supply; the example enables that supply before driving the LED.

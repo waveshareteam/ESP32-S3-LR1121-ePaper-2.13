@@ -12,7 +12,7 @@ ESP32-S3-LR1121-ePaper-2.13 and a USB data cable.
 
 ## How to run
 
-Load an ESP-IDF environment, then complete the [board preparation](../README.md#board-manager-integration). Run from this example directory (Ubuntu Bash):
+Complete the [ESP-IDF environment and board setup](../README.md#board-preparation), then run from this example directory:
 
 ```bash
 idf.py bmgr -b esp32_s3_lr1121_epaper_2_13
@@ -26,4 +26,4 @@ The serial log and e-paper show the RTC time.
 
 ## FAQ
 
-If the display remains blank, check GPIO38 peripheral power and the 2.13-inch panel selection.
+The RTC must contain a valid date and time; the example initializes an invalid clock to 2026-01-01 12:00:00.

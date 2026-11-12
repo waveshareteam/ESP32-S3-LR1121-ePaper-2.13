@@ -12,13 +12,13 @@ ESP32-S3-LR1121-ePaper-2.13 开发板和 USB 数据线。
 
 ## 怎么运行
 
-加载 ESP-IDF 环境，按[板型准备说明](../README_ZH.md#board-manager)补入板型。在本示例目录执行（Ubuntu Bash）：
+先完成[ESP-IDF 环境与板型准备](../README_ZH.md#板型准备)，在本示例目录运行：
 
 ```bash
 idf.py bmgr -b esp32_s3_lr1121_epaper_2_13
 idf.py build
 idf.py flash monitor
-``` 示例专用配置见[详细说明](USAGE.md)。
+```
 
 ## 预期现象
 
@@ -26,4 +26,4 @@ idf.py flash monitor
 
 ## 常见问题
 
-RGB 灯电源需要先通过 GPIO38 使能。
+板载 RGB LED 与外设共用受控电源，示例先使能供电再驱动 LED。

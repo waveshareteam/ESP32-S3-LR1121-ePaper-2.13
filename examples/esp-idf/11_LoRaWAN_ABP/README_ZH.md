@@ -12,13 +12,15 @@ ESP32-S3-LR1121-ePaper-2.13 开发板和 USB 数据线。 需要参数及凭据�
 
 ## 怎么运行
 
-加载 ESP-IDF 环境，按[板型准备说明](../README_ZH.md#board-manager)补入板型。在本示例目录执行（Ubuntu Bash）：
+编译前将 `main/abp_credentials.h.example` 复制为 `main/abp_credentials.h`，填写会话凭据并检查 `main/abp_config.h`。
+
+先完成[ESP-IDF 环境与板型准备](../README_ZH.md#板型准备)，在本示例目录运行：
 
 ```bash
 idf.py bmgr -b esp32_s3_lr1121_epaper_2_13
 idf.py build
 idf.py flash monitor
-``` 上传前填写本示例的配置及凭据头文件。 示例专用配置见[详细说明](USAGE.md)。
+```
 
 ## 预期现象
 
@@ -26,4 +28,4 @@ idf.py flash monitor
 
 ## 常见问题
 
-确认网关频段、激活方式及密钥一致；更换 ABP 会话时同步处理服务器帧计数器。
+ESP-IDF 默认使用 EU868 868.1 MHz/DR3 单信道和 LoRaWAN 1.0.x ABP；更换会话时同步服务器与设备的密钥和帧计数器。

@@ -12,7 +12,7 @@ ESP32-S3-LR1121-ePaper-2.13 开发板和 USB 数据线。 电池测试需连接�
 
 ## 怎么运行
 
-按 [Arduino 环境说明](../README_ZH.md)配置，打开 `09_comprehensive_demo.ino` 并上传；串口监视器设置为 115200 波特率。 示例专用配置见[详细说明](USAGE.md)。
+按[Arduino 环境说明](../../README_ZH.md)设置开发板，打开 `09_comprehensive_demo.ino` 后验证并上传；串口监视器设为 115200 波特。
 
 ## 预期现象
 
@@ -20,4 +20,4 @@ ESP32-S3-LR1121-ePaper-2.13 开发板和 USB 数据线。 电池测试需连接�
 
 ## 常见问题
 
-若屏幕无显示，检查 GPIO38 外设电源和 2.13 寸面板配置。
+在 `app_config.h` 配置 Wi-Fi 和无线参数；KEY 单击发送 LoRa、双击全刷白屏，BOOT 双击休眠。

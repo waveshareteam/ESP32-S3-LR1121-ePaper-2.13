@@ -12,13 +12,15 @@ ESP32-S3-LR1121-ePaper-2.13 and a USB data cable. Use a LoRaWAN gateway and netw
 
 ## How to run
 
-Load an ESP-IDF environment, then complete the [board preparation](../README.md#board-manager-integration). Run from this example directory (Ubuntu Bash):
+Copy `main/lorawan_secrets.h.example` to `main/lorawan_secrets.h`, fill the credentials, and review `main/lorawan_config.h` before building.
+
+Complete the [ESP-IDF environment and board setup](../README.md#board-preparation), then run from this example directory:
 
 ```bash
 idf.py bmgr -b esp32_s3_lr1121_epaper_2_13
 idf.py build
 idf.py flash monitor
-``` Fill the example configuration/credentials header before uploading. See [detailed instructions](USAGE.md) for example-specific settings.
+```
 
 ## Expected result
 
@@ -26,4 +28,4 @@ After valid credentials are configured, the log reports join and uplink results.
 
 ## FAQ
 
-Match the gateway region, device activation method and keys; reset server counters when replacing an ABP session.
+The configured region and keys must match the gateway and server; placeholder credentials keep the application in its configuration state.

@@ -30,12 +30,13 @@ Select these options in **Tools**:
 | USB Mode | Hardware CDC and JTAG |
 | Flash Size | 16MB (128Mb) |
 | PSRAM | OPI PSRAM |
+| Partition Scheme | 16M Flash (3MB APP/9.9MB FATFS) |
 | Port | The connected board's serial port |
 
 ## Run an example
 
-Open the `.ino` file inside the example folder, such as
-`03_epaper/03_epaper.ino`. Click **Verify**, then **Upload**. Open the Serial
+Open the `.ino` file inside an `examples/` subfolder, such as
+`examples/03_epaper/03_epaper.ino`. Click **Verify**, then **Upload**. Open the Serial
 Monitor at **115200 baud** to view the results.
 
 | Folder | Function |
@@ -46,9 +47,9 @@ Monitor at **115200 baud** to view the results.
 | `04_bat_axp2602` | Read battery voltage, current, charge level, and temperature |
 | `05_rtc_pcf85063` | Read and display the RTC date and time |
 | `06_lr1121_pingpong` | Exchange LoRa PING/PONG packets between two boards |
-| [07_sd_card](07_sd_card/README.md) | Test microSD file writing and reading, and show the result on e-paper |
-| [08_deep_sleep](08_deep_sleep/README.md) | Shut down peripherals and enter deep sleep with timer or BOOT-button wake |
-| [09_comprehensive_demo](09_comprehensive_demo/README.md) | Run board self-tests, Wi-Fi/BLE, LoRa communication, and button-controlled sleep |
+| [07_sd_card](examples/07_sd_card/README.md) | Test microSD file writing and reading, and show the result on e-paper |
+| [08_deep_sleep](examples/08_deep_sleep/README.md) | Shut down peripherals and enter deep sleep with timer or BOOT-button wake |
+| [09_comprehensive_demo](examples/09_comprehensive_demo/README.md) | Run board self-tests, Wi-Fi/BLE, LoRa communication, and button-controlled sleep |
 | `10_lr1121_lorawan` | Join a LoRaWAN network using OTAA |
 | `11_LoRaWAN_ABP` | Communicate over LoRaWAN using ABP |
 | `12_LoRaWAN_Class_C` | Receive LoRaWAN Class C downlinks |

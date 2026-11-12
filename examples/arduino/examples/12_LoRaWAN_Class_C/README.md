@@ -12,7 +12,9 @@ ESP32-S3-LR1121-ePaper-2.13 and a USB data cable. Use a LoRaWAN gateway and netw
 
 ## How to run
 
-Follow the [Arduino setup](../README.md), open `12_LoRaWAN_Class_C.ino` and upload it. Open Serial Monitor at 115200 baud. Fill the example configuration/credentials header before uploading.
+Fill `lorawan_credentials.h` and match the sketch radio settings to your network before uploading.
+
+Follow the [Arduino setup](../../README.md), open `12_LoRaWAN_Class_C.ino`, verify and upload; set Serial Monitor to 115200 baud.
 
 ## Expected result
 
@@ -20,4 +22,4 @@ The log and e-paper show uplink activity and received Class C downlinks.
 
 ## FAQ
 
-Match the gateway region, device activation method and keys; reset server counters when replacing an ABP session.
+Class C keeps the radio listening between transmissions; use continuous power and matching server RX2 settings.

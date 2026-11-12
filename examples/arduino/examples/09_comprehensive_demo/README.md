@@ -12,7 +12,7 @@ ESP32-S3-LR1121-ePaper-2.13 and a USB data cable. Connect a compatible battery f
 
 ## How to run
 
-Follow the [Arduino setup](../README.md), open `09_comprehensive_demo.ino` and upload it. Open Serial Monitor at 115200 baud. See [detailed instructions](USAGE.md) for example-specific settings.
+Follow the [Arduino setup](../../README.md), open `09_comprehensive_demo.ino`, verify and upload; set Serial Monitor to 115200 baud.
 
 ## Expected result
 
@@ -20,4 +20,4 @@ The e-paper shows test results and runtime status; the serial log provides detai
 
 ## FAQ
 
-If the display remains blank, check GPIO38 peripheral power and the 2.13-inch panel selection.
+Configure Wi-Fi and radio parameters in `app_config.h`; KEY single-click sends LoRa, KEY double-click clears the display, and BOOT double-click enters sleep.
