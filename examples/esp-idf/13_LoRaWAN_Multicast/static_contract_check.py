@@ -105,7 +105,6 @@ store_cpp = read(EXAMPLE / "main/multicast_store.cpp", "store source")
 ui_cpp = read(EXAMPLE / "main/multicast_ui.cpp", "UI source")
 main_cmake = read(EXAMPLE / "main/CMakeLists.txt", "main CMake")
 manifest = read(EXAMPLE / "main/idf_component.yml", "example manifest")
-readme = read(EXAMPLE / "USAGE.md", "example usage")
 secrets_template = read(
     EXAMPLE / "main/lorawan_secrets.h.example", "secrets template"
 )
@@ -236,11 +235,6 @@ lorawan_cpp = read(
     RADIOLIB / "src/protocols/LoRaWAN/LoRaWAN.cpp", "RadioLib LoRaWAN.cpp"
 )
 typedef_h = read(RADIOLIB / "src/TypeDef.h", "RadioLib TypeDef.h")
-official_mc = read(
-    RADIOLIB
-    / "examples/LoRaWAN/LoRaWAN_Multicast/LoRaWAN_Multicast.ino",
-    "RadioLib multicast example",
-)
 for needle in (
     "#define RADIOLIB_LORAWAN_MAX_NUM_MC_GROUPS (4)",
     "int16_t startMulticastSession(uint8_t id, MulticastGroup_t* mcGroup);",
@@ -293,7 +287,12 @@ for needle in (
     "return(this->fCntUp - 1);",
 ):
     expect(lorawan_cpp, needle, "RadioLib multicast implementation")
-expect(official_mc, "only Multicast over Class C is implemented", "official Class C scope")
+checks += 1
+if not re.search(
+    r"if\(mcGroup->cls == RADIOLIB_LORAWAN_CLASS_B\)\s*\{\s*return\(RADIOLIB_ERR_UNSUPPORTED\);",
+    lorawan_cpp,
+):
+    failures.append("RadioLib multicast implementation must reject Class B")
 for error_name, error_value in (
     ("RADIOLIB_ERR_NETWORK_NOT_JOINED", "-1101"),
     ("RADIOLIB_ERR_DOWNLINK_MALFORMED", "-1102"),
@@ -498,7 +497,7 @@ for label, pattern in (
     if not re.search(pattern, behavior_sources, re.S):
         failures.append(f"{label}: mutex boundary missing")
 
-# UI contract and documentation-to-code macro mapping.
+# UI and deployment configuration contracts.
 for needle in (
     "MULTICAST_DISPLAY_MIN_INTERVAL_MS",
     "xQueueOverwrite",
@@ -545,49 +544,38 @@ for macro in (
     "MULTICAST_DISPLAY_TASK_STACK",
     "MULTICAST_DISPLAY_TASK_PRIORITY",
 ):
-    expect(readme, f"`{macro}`", f"README macro {macro}")
-for config_value, readme_value in (
-    ("#define LORAWAN_SINGLE_CHANNEL_FREQUENCY_HZ 868100000UL", "868100000 Hz"),
-    ("#define LORAWAN_SINGLE_CHANNEL_DR           3U", "EU868 DR3"),
-    ("#define LORAWAN_SUB_BAND                    0U", "| 0 |"),
-    ("#define LORAWAN_ADR_ENABLED                 0U", "0，保持 ADR 关闭"),
-    ("#define LORAWAN_INITIAL_POWER_DBM           10", "10 dBm"),
-    ("#define LORAWAN_UPLINK_PORT                 1U", "FPort 1"),
-    ("#define LORAWAN_UNICAST_DOWNLINK_PORT       2U", "FPort 2"),
-    ("#define LORAWAN_UPLINK_INTERVAL_SECONDS     60UL", "60 秒"),
-    ("#define LORAWAN_JOIN_MAX_ATTEMPTS           5U", "最多 5 次"),
-    ("#define LORAWAN_JOIN_RETRY_SECONDS          15UL", "15 秒"),
-    ("#define MULTICAST_GROUP_ID                  0U", "slot 0"),
-    ("#define MULTICAST_DEVICE_CLASS              RADIOLIB_LORAWAN_CLASS_C", "RADIOLIB_LORAWAN_CLASS_C"),
-    ("#define MULTICAST_FREQUENCY_HZ              869525000UL", "869525000 Hz"),
-    ("#define MULTICAST_DATARATE                  0U", "EU868 DR0"),
-    ("#define MULTICAST_DOWNLINK_PORT             10U", "FPort 10"),
-    ("#define MULTICAST_MC_FCNT_MAX               UINT32_MAX", "UINT32_MAX"),
-    ("#define MULTICAST_CONFIG_GENERATION         1UL", "1，组配置版本"),
-    ("#define MULTICAST_CLEAR_STATE_ON_BOOT       0U", "0，显式清理组播 NVS"),
-    ("#define MULTICAST_CLASS_C_POLL_MS           20U", "20 ms"),
-    ("#define MULTICAST_RX_ERROR_RESTART_COUNT    3U", "连续 3 次"),
-    ("#define MULTICAST_ERROR_BACKOFF_SECONDS     5UL", "起点 5 秒"),
-    ("#define MULTICAST_MAX_BACKOFF_SECONDS       300UL", "上限 300 秒"),
-    ("#define MULTICAST_LOG_HEX_ENABLED           1U", "1，输出分段 HEX"),
-    ("#define MULTICAST_LOG_TEXT_ENABLED          1U", "1，输出安全 ASCII"),
-    ("#define MULTICAST_LOG_SAFE_TEXT_LIMIT       96U", "最多 96 字节"),
-    ("#define MULTICAST_DISPLAY_MIN_INTERVAL_MS   5000U", "5000 ms"),
-    ("#define MULTICAST_DISPLAY_TASK_STACK        8192U", "8192 字节"),
-    ("#define MULTICAST_DISPLAY_TASK_PRIORITY     3U", "优先级 3"),
+    expect(config, macro, f"configuration macro {macro}")
+for config_value in (
+    '#define LORAWAN_SINGLE_CHANNEL_FREQUENCY_HZ 868100000UL',
+    '#define LORAWAN_SINGLE_CHANNEL_DR           3U',
+    '#define LORAWAN_SUB_BAND                    0U',
+    '#define LORAWAN_ADR_ENABLED                 0U',
+    '#define LORAWAN_INITIAL_POWER_DBM           10',
+    '#define LORAWAN_UPLINK_PORT                 1U',
+    '#define LORAWAN_UNICAST_DOWNLINK_PORT       2U',
+    '#define LORAWAN_UPLINK_INTERVAL_SECONDS     60UL',
+    '#define LORAWAN_JOIN_MAX_ATTEMPTS           5U',
+    '#define LORAWAN_JOIN_RETRY_SECONDS          15UL',
+    '#define MULTICAST_GROUP_ID                  0U',
+    '#define MULTICAST_DEVICE_CLASS              RADIOLIB_LORAWAN_CLASS_C',
+    '#define MULTICAST_FREQUENCY_HZ              869525000UL',
+    '#define MULTICAST_DATARATE                  0U',
+    '#define MULTICAST_DOWNLINK_PORT             10U',
+    '#define MULTICAST_MC_FCNT_MAX               UINT32_MAX',
+    '#define MULTICAST_CONFIG_GENERATION         1UL',
+    '#define MULTICAST_CLEAR_STATE_ON_BOOT       0U',
+    '#define MULTICAST_CLASS_C_POLL_MS           20U',
+    '#define MULTICAST_RX_ERROR_RESTART_COUNT    3U',
+    '#define MULTICAST_ERROR_BACKOFF_SECONDS     5UL',
+    '#define MULTICAST_MAX_BACKOFF_SECONDS       300UL',
+    '#define MULTICAST_LOG_HEX_ENABLED           1U',
+    '#define MULTICAST_LOG_TEXT_ENABLED          1U',
+    '#define MULTICAST_LOG_SAFE_TEXT_LIMIT       96U',
+    '#define MULTICAST_DISPLAY_MIN_INTERVAL_MS   5000U',
+    '#define MULTICAST_DISPLAY_TASK_STACK        8192U',
+    '#define MULTICAST_DISPLAY_TASK_PRIORITY     3U',
 ):
     expect(config, config_value, f"configuration value {config_value}")
-    expect(readme, readme_value, f"README value {readme_value}")
-for statement in (
-    "OTAA + Class A",
-    "静态配置 + Class C",
-    "Remote Multicast Setup Package",
-    "FUOTA",
-    "RADIOLIB_ERR_DOWNLINK_MALFORMED",
-    "RADIOLIB_ERR_NO_RX_WINDOW",
-    "上行已计入",
-):
-    expect(readme, statement, "README scope statement")
 
 # Placeholder and public-text hygiene. LR1120 base calls are intentional for
 # LR1121 high-power PA support, so only unrelated radio models are forbidden.

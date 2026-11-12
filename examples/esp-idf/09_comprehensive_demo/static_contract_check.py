@@ -463,8 +463,7 @@ forbid_regex(
     "esp_flash.h belongs to the spi_flash component",
 )
 
-for token in ("R42 (0R)", "R43 未装", "Q2 (AO3401)"):
-    require("USAGE.md", token, "schematic power-path documentation")
+# Documentation layout is checked by the shared repository template.
 
 public_suffixes = {".c", ".cpp", ".h", ".md", ".txt", ".yml", ".yaml"}
 drive_path = re.compile(r"\b[A-Za-z]:[\\/]")

@@ -8,7 +8,7 @@ Run peripheral self-tests, Wi-Fi/BLE and LoRa communication with button-controll
 
 ## Hardware requirements
 
-ESP32-S3-LR1121-ePaper-2.13 and a USB data cable. Connect a compatible battery for battery-related tests. Insert a FAT32 microSD card.
+ESP32-S3-LR1121-ePaper-2.13 and a USB data cable. Connect a compatible battery and insert a FAT32 microSD card for the corresponding tests.
 
 ## How to run
 
