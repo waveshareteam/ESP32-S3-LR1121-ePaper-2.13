@@ -14,7 +14,7 @@
     <a href="examples/arduino/examples/">🔧 Arduino</a> &middot;
     <a href="hardware/">📚 文档</a>
   </p>
-  <p><img src="docs/images/esp32-s3-lr1121-epaper-2.13-mechanical.png" alt="ESP32-S3-LR1121-ePaper-2.13 尺寸图" width="500"></p>
+  <p><img src="docs/images/esp32-s3-lr1121-epaper-2.13.jpg" alt="ESP32-S3-LR1121-ePaper-2.13 产品实物图" width="500"></p>
 </div>
 
 ---
