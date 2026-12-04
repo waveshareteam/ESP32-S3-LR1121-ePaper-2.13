@@ -8,11 +8,11 @@
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/waveshareteam/esp32-s3-lr1121-epaper-2.13"></a>
   </p>
   <p>
-    <a href="https://www.waveshare.com/catalogsearch/result/?q=ESP32-S3-LR1121-ePaper-2.13">🌐 Product</a> &middot;
+    <a href="https://www.waveshare.com/catalogsearch/result/?q=ESP32-S3-LR1121-ePaper-2.13">🛒 Product</a> &middot;
     <a href="https://github.com/waveshareteam/esp32-s3-lr1121-epaper-2.13/releases/latest">📦 Firmware</a> &middot;
     <a href="examples/esp-idf/">🧩 ESP-IDF</a> &middot;
     <a href="examples/arduino/examples/">🔧 Arduino</a> &middot;
-    <a href="hardware/">📚 Documentation</a>
+    <a href="hardware/">📖 Documentation</a>
   </p>
   <p><img src="docs/images/esp32-s3-lr1121-epaper-2.13.jpg" alt="ESP32-S3-LR1121-ePaper-2.13 product photo" width="500"></p>
 </div>
@@ -42,6 +42,8 @@ When example firmware is published, download its package from the
 3. Connect the board over USB.
 4. Run `flash_combined.bat COMx` on Windows or `./flash_combined.sh PORT` on Linux (replace `PORT` with the actual port).
 5. Reset the board if it does not restart automatically.
+
+Factory firmware (restores the out-of-box demo): download the file whose name contains `FactoryOnly` and matches your HF or LF board from the [`firmware`](firmware/) folder. Connect the board over USB, erase Flash, then flash the BIN at `0x0` following the [factory flashing and usage instructions](firmware/README.md).
 
 ## 🧪 Examples
 

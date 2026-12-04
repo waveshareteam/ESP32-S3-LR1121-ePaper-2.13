@@ -25,6 +25,7 @@ dependencies.lock
 lorawan_secrets.h
 
 # Local tests and artifacts
+.pytest_cache/
 __pycache__/
 *.py[cod]
 /tmp/
