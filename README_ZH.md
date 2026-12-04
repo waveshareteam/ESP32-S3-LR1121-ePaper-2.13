@@ -42,7 +42,7 @@ ESP32-S3 + LR1121 无线开发板，配备黑白电子纸、电量计、RTC、RG
 4. Windows 运行 `flash_combined.bat COMx`，Linux 运行 `./flash_combined.sh PORT`（将 `PORT` 替换为实际串口）。
 5. 如果开发板未自动重启，请手动复位。
 
-出厂固件（恢复开箱演示）：在 [`firmware`](firmware/) 目录下载文件名带 `FactoryOnly`、且与开发板 HF 或 LF 型号对应的文件。通过 USB 连接开发板，按[出厂固件烧录说明](firmware/README_ZH.md)整片擦除 Flash 后，从 `0x0` 烧录该 BIN。
+出厂固件（恢复开箱演示）：在 [`firmware`](firmware/) 目录下载文件名带 `FactoryOnly`、且与开发板 HF 或 LF 型号对应的文件。通过 USB 连接开发板，按[出厂固件烧录与使用说明](firmware/README_ZH.md)整片擦除 Flash 后，从 `0x0` 烧录该 BIN。
 
 ## 🧪 示例
 
