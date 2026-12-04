@@ -1,93 +1,109 @@
-# esp32-s3-lr1121-epaper-2.13
+<div align="center">
+  <h1>ESP32-S3-LR1121-ePaper-2.13</h1>
+  <p><strong>ESP32-S3 2.13-inch e-paper and LR1121 wireless development board</strong></p>
+  <p><strong>English</strong> | <a href="README_ZH.md">简体中文</a></p>
+  <p>
+    <a href="https://github.com/waveshareteam/esp32-s3-lr1121-epaper-2.13/actions/workflows/build.yml"><img alt="Build" src="https://github.com/waveshareteam/esp32-s3-lr1121-epaper-2.13/actions/workflows/build.yml/badge.svg"></a>
+    <a href="https://github.com/waveshareteam/esp32-s3-lr1121-epaper-2.13/releases/latest"><img alt="Latest Release" src="https://img.shields.io/github/v/release/waveshareteam/esp32-s3-lr1121-epaper-2.13"></a>
+    <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/waveshareteam/esp32-s3-lr1121-epaper-2.13"></a>
+  </p>
+  <p>
+    <a href="https://www.waveshare.com/catalogsearch/result/?q=ESP32-S3-LR1121-ePaper-2.13">🌐 Product</a> &middot;
+    <a href="https://github.com/waveshareteam/esp32-s3-lr1121-epaper-2.13/releases/latest">📦 Firmware</a> &middot;
+    <a href="examples/esp-idf/">🧩 ESP-IDF</a> &middot;
+    <a href="examples/arduino/examples/">🔧 Arduino</a> &middot;
+    <a href="hardware/">📚 Documentation</a>
+  </p>
+  <p><img src="docs/images/esp32-s3-lr1121-epaper-2.13.jpg" alt="ESP32-S3-LR1121-ePaper-2.13 product photo" width="500"></p>
+</div>
 
+---
 
+## ✨ Overview
 
-## Getting started
+ESP32-S3 + LR1121 development board with a monochrome e-paper display, battery gauge, RTC, RGB LED and microSD slot. This repository provides ESP-IDF and Arduino examples and hardware resources.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+| Feature | Device / interface |
+| --- | --- |
+| MCU | ESP32-S3-WROOM-1-N16R8 |
+| Memory | 16 MB Flash, 8 MB OPI PSRAM |
+| Display | 2.13-inch monochrome e-paper, 122 x 250 pixels (250 x 122 landscape), SPI |
+| Radio | LR1121, shared SPI |
+| Battery gauge / RTC | AXP2602 / PCF85063A, I2C |
+| Other | WS2812 RGB LED, 1-bit SDMMC microSD, BOOT and KEY buttons |
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## 📦 Quick Start
 
-## Add your files
+When example firmware is published, download its package from the
+[release page](https://github.com/waveshareteam/esp32-s3-lr1121-epaper-2.13/releases/latest); alternatively, build from source using the setup guides below.
 
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+1. Download the `*-combined.zip` package for the example and framework version you need.
+2. Extract the archive and install esptool with `python -m pip install esptool`.
+3. Connect the board over USB.
+4. Run `flash_combined.bat COMx` on Windows or `./flash_combined.sh PORT` on Linux (replace `PORT` with the actual port).
+5. Reset the board if it does not restart automatically.
 
-```
-cd existing_repo
-git remote add origin http://192.168.1.91/shiwei/esp32-s3-lr1121-epaper-2.13.git
-git branch -M main
-git push -uf origin main
-```
+## 🧪 Examples
 
-## Integrate with your tools
+### ESP-IDF
 
-* [Set up project integrations](http://192.168.1.91/shiwei/esp32-s3-lr1121-epaper-2.13/-/settings/integrations)
+| Example | Main feature |
+| --- | --- |
+| [01_ws2812_led](examples/esp-idf/01_ws2812_led/) | RGB LED |
+| [02_i2c_scan](examples/esp-idf/02_i2c_scan/) | I2C scan |
+| [03_epaper_2_13](examples/esp-idf/03_epaper_2_13/) | E-paper display |
+| [04_bat_axp2602](examples/esp-idf/04_bat_axp2602/) | Battery gauge |
+| [05_rtc_pcf85063](examples/esp-idf/05_rtc_pcf85063/) | RTC |
+| [06_lr1121_pingpong](examples/esp-idf/06_lr1121_pingpong/) | LoRa ping-pong |
+| [07_sd_card](examples/esp-idf/07_sd_card/) | microSD card |
+| [08_deep_sleep](examples/esp-idf/08_deep_sleep/) | Deep sleep |
+| [09_comprehensive_demo](examples/esp-idf/09_comprehensive_demo/) | Comprehensive demo |
+| [10_lr1121_lorawan](examples/esp-idf/10_lr1121_lorawan/) | LoRaWAN OTAA |
+| [11_LoRaWAN_ABP](examples/esp-idf/11_LoRaWAN_ABP/) | LoRaWAN ABP |
+| [12_LoRaWAN_Class_C](examples/esp-idf/12_LoRaWAN_Class_C/) | LoRaWAN Class C |
+| [13_LoRaWAN_Multicast](examples/esp-idf/13_LoRaWAN_Multicast/) | LoRaWAN multicast |
 
-## Collaborate with your team
+### Arduino
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+| Example | Main feature |
+| --- | --- |
+| [01_ws2812_led](examples/arduino/examples/01_ws2812_led/) | RGB LED |
+| [02_i2c_scan](examples/arduino/examples/02_i2c_scan/) | I2C scan |
+| [03_epaper](examples/arduino/examples/03_epaper/) | E-paper display |
+| [04_bat_axp2602](examples/arduino/examples/04_bat_axp2602/) | Battery gauge |
+| [05_rtc_pcf85063](examples/arduino/examples/05_rtc_pcf85063/) | RTC |
+| [06_lr1121_pingpong](examples/arduino/examples/06_lr1121_pingpong/) | LoRa ping-pong |
+| [07_sd_card](examples/arduino/examples/07_sd_card/) | microSD card |
+| [08_deep_sleep](examples/arduino/examples/08_deep_sleep/) | Deep sleep |
+| [09_comprehensive_demo](examples/arduino/examples/09_comprehensive_demo/) | Comprehensive demo |
+| [10_lr1121_lorawan](examples/arduino/examples/10_lr1121_lorawan/) | LoRaWAN OTAA |
+| [11_LoRaWAN_ABP](examples/arduino/examples/11_LoRaWAN_ABP/) | LoRaWAN ABP |
+| [12_LoRaWAN_Class_C](examples/arduino/examples/12_LoRaWAN_Class_C/) | LoRaWAN Class C |
+| [13_LoRaWAN_Multicast](examples/arduino/examples/13_LoRaWAN_Multicast/) | LoRaWAN multicast |
 
-## Test and Deploy
+Libraries used by the sketches are bundled in [`examples/arduino/libraries`](examples/arduino/libraries/).
 
-Use the built-in continuous integration in GitLab.
+## 🛠️ Development Environment
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+| Framework | Version | Examples |
+| --- | --- | ---: |
+| ESP-IDF | `v5.5.6`, `v6.1` | 13 |
+| Arduino-ESP32 | `3.3.11` | 13 |
 
-***
+See the [ESP-IDF setup](examples/esp-idf/README.md) and [Arduino setup](examples/arduino/README.md).
 
-# Editing this README
+## 📚 Resources
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+- [Schematic](hardware/schematic/)
+- [Mechanical drawings and 3D model](hardware/mechanical/)
+- [Official product search](https://www.waveshare.com/catalogsearch/result/?q=ESP32-S3-LR1121-ePaper-2.13)
+- [ESP32 tutorials](https://docs.waveshare.net/ESP32-Tutorials-Intro/)
 
-## Suggestions for a good README
+## 🤝 Support
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+- Example or repository problem: [open an issue](https://github.com/waveshareteam/esp32-s3-lr1121-epaper-2.13/issues/new/choose).
+- Product usage, hardware or order questions: [Waveshare support](https://service.waveshare.com/).
 
-## Name
-Choose a self-explaining name for your project.
+## 📄 License
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+First-party code: Apache License 2.0, see [LICENSE](LICENSE). Bundled libraries and fonts retain their own licenses.

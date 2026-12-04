@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/waveshareteam/esp32-repo-template/v1/schema/product.schema.json",
+  "product": "ESP32-S3-LR1121-ePaper-2.13",
+  "product_url": "https://www.waveshare.com/catalogsearch/result/?q=ESP32-S3-LR1121-ePaper-2.13",
+  "tier": 0,
+  "target": "esp32s3",
+  "esp_idf": {
+    "versions": [
+      "v5.5.6",
+      "v6.1"
+    ]
+  },
+  "arduino": {
+    "core": "3.3.11",
+    "fqbn": "esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,USBMode=hwcdc,CDCOnBoot=cdc,PartitionScheme=app3M_fat9M_16MB"
+  },
+  "board_manager": {
+    "board": "esp32_s3_lr1121_epaper_2_13"
+  },
+  "overrides": {
+    "markdown_audit": {
+      "classification_rules": [
+        {
+          "category": "embedded_upstream",
+          "patterns": [
+            "examples/esp-idf/*/components/esp_epaper/**"
+          ]
+        },
+        {
+          "category": "first_party_customer",
+          "patterns": [
+            "examples/esp-idf/*/components/epaper_ui_font/README*.md"
+          ]
+        }
+      ]
+    }
+  }
+}

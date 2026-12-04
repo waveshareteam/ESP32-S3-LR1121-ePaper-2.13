@@ -1,0 +1,36 @@
+# Local editor and agent state
+.vscode/
+.agents/
+.aws/
+.claude/
+.cursor/
+.codex/
+.gemini/
+.windsurf/
+.continue/
+.roo/
+.cline/
+.aider*
+.env
+
+# Generated ESP-IDF state
+build/
+managed_components/
+gen_bmgr_codes/
+sdkconfig
+sdkconfig.old
+dependencies.lock
+
+# Private per-device LoRaWAN configuration
+lorawan_secrets.h
+
+# Local tests and artifacts
+__pycache__/
+*.py[cod]
+/tmp/
+
+# Local IDE state and firmware packaging output
+.idea/
+release-artifacts/
+release-downloads/
+release-dist/
