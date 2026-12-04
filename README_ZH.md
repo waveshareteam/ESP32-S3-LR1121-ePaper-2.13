@@ -8,11 +8,11 @@
     <a href="LICENSE"><img alt="许可证" src="https://img.shields.io/github/license/waveshareteam/esp32-s3-lr1121-epaper-2.13"></a>
   </p>
   <p>
-    <a href="https://www.waveshare.com/catalogsearch/result/?q=ESP32-S3-LR1121-ePaper-2.13">🌐 产品</a> &middot;
+    <a href="https://www.waveshare.com/catalogsearch/result/?q=ESP32-S3-LR1121-ePaper-2.13">🛒 产品</a> &middot;
     <a href="https://github.com/waveshareteam/esp32-s3-lr1121-epaper-2.13/releases/latest">📦 固件</a> &middot;
     <a href="examples/esp-idf/">🧩 ESP-IDF</a> &middot;
     <a href="examples/arduino/examples/">🔧 Arduino</a> &middot;
-    <a href="hardware/">📚 文档</a>
+    <a href="hardware/">📖 文档</a>
   </p>
   <p><img src="docs/images/esp32-s3-lr1121-epaper-2.13.jpg" alt="ESP32-S3-LR1121-ePaper-2.13 产品实物图" width="500"></p>
 </div>
@@ -41,6 +41,8 @@ ESP32-S3 + LR1121 无线开发板，配备黑白电子纸、电量计、RTC、RG
 3. 通过 USB 连接开发板。
 4. Windows 运行 `flash_combined.bat COMx`，Linux 运行 `./flash_combined.sh PORT`（将 `PORT` 替换为实际串口）。
 5. 如果开发板未自动重启，请手动复位。
+
+出厂固件（恢复开箱演示）：在 [`firmware`](firmware/) 目录下载文件名带 `FactoryOnly`、且与开发板 HF 或 LF 型号对应的文件。
 
 ## 🧪 示例
 
